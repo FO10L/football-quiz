@@ -23,11 +23,8 @@
       --card: rgba(255,255,255,.06);
       --card-border: rgba(255,255,255,.1);
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     html, body { height: 100%; }
-
     body {
       margin: 0;
       padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
@@ -44,445 +41,169 @@
       text-rendering: optimizeLegibility;
       letter-spacing: -0.01em;
     }
+    .app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; min-height: calc(100vh - 32px); }
 
-    .app {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      min-height: calc(100vh - 32px);
-    }
-
-    /* Topbar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-
     .brand-ball {
-      width: 44px; height: 44px;
-      border-radius: 14px;
+      width: 44px; height: 44px; border-radius: 14px;
       background: linear-gradient(135deg, var(--accent), #0f7a3d);
       display: flex; align-items: center; justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 10px 24px rgba(51,224,122,.28);
-      flex: 0 0 auto;
+      font-size: 24px; box-shadow: 0 10px 24px rgba(51,224,122,.28); flex: 0 0 auto;
     }
-
     .brand-title {
-      font-weight: 800;
-      letter-spacing: .02em;
-      font-size: 17px;
-      line-height: 1.1;
+      font-weight: 800; letter-spacing: .02em; font-size: 17px; line-height: 1.1;
       background: linear-gradient(90deg, #ffffff, #b9f4d2);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 4px;
-      font-weight: 600;
-      letter-spacing: .01em;
-    }
-
+    .brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-weight: 600; }
     .icon-btn {
-      width: 44px; height: 44px;
-      border-radius: 14px;
-      border: 1px solid var(--card-border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 20px;
-      cursor: pointer;
+      width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--card-border);
+      background: var(--card); color: var(--text); font-size: 20px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      transition: transform .12s ease, background .2s ease;
-      flex: 0 0 auto;
+      transition: transform .12s ease, background .2s ease; flex: 0 0 auto;
     }
-
     .icon-btn:active { transform: scale(.94); }
 
-    /* Stats */
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .stat-card { padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--card-border); }
+    .stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); font-weight: 700; }
+    .stat-value { display: block; margin-top: 4px; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .daily-note { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 0 0 14px; font-weight: 500; }
 
-    .stat-card {
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-    }
-
-    .stat-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .14em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .stat-value {
-      display: block;
-      margin-top: 4px;
-      font-size: 19px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .daily-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin: 0 0 14px;
-      font-weight: 500;
-    }
-
-    /* Progress */
     .progress-wrap { margin-bottom: 18px; }
+    .progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+    .progress-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .progress-track > div { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .35s ease; }
 
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 700;
-      letter-spacing: .02em;
-    }
-
-    .progress-track {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.08);
-      overflow: hidden;
-    }
-
-    .progress-track > div {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      transition: width .35s ease;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      backdrop-filter: blur(10px);
-    }
-
-    .question-card {
-      padding: 20px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-    }
-
+    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 20px; backdrop-filter: blur(10px); }
+    .question-card { padding: 20px; margin-bottom: 14px; position: relative; overflow: hidden; }
     .q-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(51,224,122,.12);
-      padding: 6px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); background: rgba(51,224,122,.12); padding: 6px 10px; border-radius: 999px; margin-bottom: 12px;
     }
+    .question { font-size: 21px; line-height: 1.4; font-weight: 700; letter-spacing: -0.015em; }
 
-    .question {
-      font-size: 21px;
-      line-height: 1.4;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    /* Options */
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .options { display: flex; flex-direction: column; gap: 10px; }
     .option {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
-      letter-spacing: -0.01em;
-      transition: transform .1s ease, background .2s ease, border-color .2s ease;
-      position: relative;
+      display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px;
+      border-radius: 16px; background: var(--card); border: 1px solid var(--card-border);
+      color: var(--text); font-size: 16px; font-weight: 600; text-align: left;
+      cursor: pointer; font-family: inherit; letter-spacing: -0.01em;
+      transition: transform .1s ease, background .2s ease, border-color .2s ease; position: relative;
     }
-
     .option:active:not(:disabled) { transform: scale(.985); }
     .option:disabled { cursor: default; }
-
     .option-letter {
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.1);
+      width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.1);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800;
-      font-size: 12px;
-      color: var(--muted);
-      flex: 0 0 auto;
+      font-weight: 800; font-size: 12px; color: var(--muted); flex: 0 0 auto;
     }
-
     .option-text { flex: 1; line-height: 1.35; font-weight: 600; }
-
-    .option-mark {
-      font-weight: 800;
-      font-size: 16px;
-      width: 18px;
-      text-align: center;
-      flex: 0 0 auto;
-    }
-
-    .option.correct {
-      background: rgba(46,224,106,.18);
-      border-color: rgba(46,224,106,.75);
-      box-shadow: 0 0 0 1px rgba(46,224,106,.35), 0 10px 26px rgba(46,224,106,.15);
-    }
-
+    .option-mark { font-weight: 800; font-size: 16px; width: 18px; text-align: center; flex: 0 0 auto; }
+    .option.correct { background: rgba(46,224,106,.18); border-color: rgba(46,224,106,.75); box-shadow: 0 0 0 1px rgba(46,224,106,.35), 0 10px 26px rgba(46,224,106,.15); }
     .option.correct .option-letter { background: var(--accent-dark); color: #fff; }
     .option.correct .option-mark { color: var(--accent); }
-
-    .option.wrong {
-      background: rgba(255,93,93,.16);
-      border-color: rgba(255,93,93,.7);
-    }
-
+    .option.wrong { background: rgba(255,93,93,.16); border-color: rgba(255,93,93,.7); }
     .option.wrong .option-letter { background: #b91c1c; color: #fff; }
     .option.wrong .option-mark { color: var(--danger); }
 
-    /* Result */
     .result { display: none; }
-
     .result-card {
-      padding: 24px 20px;
-      text-align: center;
-      border-radius: 24px;
+      padding: 24px 20px; text-align: center; border-radius: 24px;
       background: linear-gradient(160deg, rgba(51,224,122,.14), rgba(255,255,255,.04));
       border: 1px solid rgba(255,255,255,.12);
     }
-
     .result-emoji { font-size: 54px; line-height: 1; }
-
-    .result-title {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 10px 0 6px;
-    }
-
-    .result-score {
-      font-size: 46px;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.04em;
-    }
-
-    .result-score small {
-      font-size: 16px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .result-note {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin: 14px 0 18px;
-      font-weight: 500;
-    }
-
+    .result-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 6px; }
+    .result-score { font-size: 46px; font-weight: 800; color: var(--accent); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+    .result-score small { font-size: 16px; color: var(--muted); font-weight: 600; }
+    .result-note { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 14px 0 18px; font-weight: 500; }
     .result-actions { display: flex; flex-direction: column; gap: 10px; }
 
     .btn {
-      width: 100%;
-      padding: 15px 16px;
-      border: none;
-      border-radius: 16px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      transition: transform .12s ease, box-shadow .2s ease;
+      width: 100%; padding: 15px 16px; border: none; border-radius: 16px;
+      font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+      cursor: pointer; transition: transform .12s ease, box-shadow .2s ease;
     }
-
     .btn:active { transform: scale(.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #04140c; box-shadow: 0 10px 26px rgba(51,224,122,.25); }
+    .btn-secondary { background: rgba(255,255,255,.07); color: var(--text); border: 1px solid var(--card-border); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #04140c;
-      box-shadow: 0 10px 26px rgba(51,224,122,.25);
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,.07);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-    }
-
-    /* Rating */
     #ratingView { display: none; }
     #ratingView.visible { display: block; }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-      padding: 4px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid var(--card-border);
-      margin-bottom: 14px;
-    }
-
-    .tab {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.005em;
-      cursor: pointer;
-      transition: background .2s ease, color .2s ease;
-    }
-
-    .tab.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #04140c;
-    }
-
-    .rating-notice {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-      font-weight: 500;
-    }
-
+    .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--card-border); margin-bottom: 14px; }
+    .tab { flex: 1; padding: 10px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #04140c; }
+    .rating-notice { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; font-weight: 500; }
     .lb-list { display: flex; flex-direction: column; gap: 8px; }
+    .lb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--card-border); }
+    .lb-row.me { border-color: rgba(51,224,122,.7); background: rgba(51,224,122,.1); }
+    .lb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lb-rank { width: 28px; text-align: center; font-weight: 800; font-size: 14px; color: var(--muted); flex: 0 0 auto; }
+    .lb-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #2a5c43, #153b29); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #c9f7dd; flex: 0 0 auto; }
+    .lb-name { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-score { font-weight: 800; font-size: 15px; color: var(--accent); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+    .empty { padding: 18px; text-align: center; color: var(--muted); font-size: 14px; font-weight: 600; }
 
-    .lb-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-    }
+    /* ===== BATTLE ===== */
+    #battleView, #battleGameView, #battleResultView { display: none; }
+    #battleView.visible, #battleGameView.visible, #battleResultView.visible { display: block; }
 
-    .lb-row.me {
-      border-color: rgba(51,224,122,.7);
-      background: rgba(51,224,122,.1);
+    .battle-code {
+      font-size: 38px; font-weight: 800; letter-spacing: .18em; text-align: center;
+      color: var(--accent); margin: 10px 0 6px; font-variant-numeric: tabular-nums;
     }
+    .battle-hint { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.5; margin-bottom: 16px; }
 
-    .lb-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+    .battle-menu { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .code-input {
+      width: 100%; padding: 15px 16px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--card-border);
+      color: var(--text); font-family: inherit; font-size: 20px; font-weight: 800;
+      text-align: center; letter-spacing: .2em; text-transform: uppercase; outline: none;
     }
+    .code-input::placeholder { color: var(--muted); letter-spacing: .1em; font-weight: 600; }
 
-    .lb-rank {
-      width: 28px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--muted);
-      flex: 0 0 auto;
-    }
+    .battle-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .battle-player { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .battle-player.right { align-items: flex-end; text-align: right; }
+    .battle-player .name { font-size: 13px; font-weight: 700; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 130px; }
+    .battle-player .pts { font-size: 22px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .battle-player.me .pts { color: var(--accent); }
+    .battle-vs { font-size: 12px; font-weight: 800; color: var(--muted); }
 
-    .lb-avatar {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #2a5c43, #153b29);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      color: #c9f7dd;
-      flex: 0 0 auto;
-    }
+    .timer-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .timer-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 14px; }
+    .timer-track > div { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .25s linear; }
+    .timer-track.low > div { background: linear-gradient(90deg, #ffb347, var(--danger)); }
 
-    .lb-name {
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .opp-status {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      color: var(--muted); margin-bottom: 12px; padding: 6px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--card-border);
     }
+    .opp-status.answered { color: var(--accent); border-color: rgba(51,224,122,.5); background: rgba(51,224,122,.1); }
 
-    .lb-score {
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--accent);
-      flex: 0 0 auto;
-      font-variant-numeric: tabular-nums;
+    .waiting-card { padding: 22px 18px; text-align: center; }
+    .spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.15); border-top-color: var(--accent);
+      margin: 0 auto 14px; animation: spin 1s linear infinite;
     }
-
-    .empty {
-      padding: 18px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .hidden { display: none !important; }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    @keyframes pop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-      100% { transform: scale(1); }
-    }
-
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.025); } 100% { transform: scale(1); } }
     .animate { animation: fadeSlide .25s ease both; }
     .option.correct { animation: pop .3s ease; }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Экран игры -->
+    <!-- ЭКРАН ИГРЫ (одиночный режим) -->
     <div id="gameView">
       <header class="topbar">
         <div class="brand">
@@ -492,7 +213,10 @@
             <div class="brand-sub">10 вопросов · 1 зачёт в день</div>
           </div>
         </div>
-        <button class="icon-btn" id="openRating" aria-label="Рейтинг">🏆</button>
+        <div style="display:flex;gap:8px;">
+          <button class="icon-btn" id="openBattle" aria-label="Батл">⚔️</button>
+          <button class="icon-btn" id="openRating" aria-label="Рейтинг">🏆</button>
+        </div>
       </header>
 
       <div class="stats">
@@ -521,13 +245,12 @@
           <div class="q-badge" id="qBadge">Вопрос 1</div>
           <div class="question" id="question"></div>
         </section>
-
         <div class="options" id="options"></div>
         <div class="result" id="result"></div>
       </main>
     </div>
 
-    <!-- Экран рейтинга -->
+    <!-- ЭКРАН РЕЙТИНГА -->
     <div id="ratingView">
       <header class="topbar">
         <div class="brand">
@@ -539,17 +262,118 @@
         </div>
         <button class="icon-btn" id="closeRating" aria-label="Назад">✕</button>
       </header>
-
       <div class="tabs">
         <button class="tab active" data-period="day" id="tabDay">Сегодня</button>
         <button class="tab" data-period="all" id="tabAll">За всё время</button>
       </div>
-
       <div class="rating-notice" id="ratingNotice"></div>
       <div class="lb-list" id="lbList"></div>
-
       <div class="result-actions" style="margin-top:16px;">
         <button class="btn btn-secondary" id="backBtn">⬅ Вернуться к игре</button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН МЕНЮ БАТЛА -->
+    <div id="battleView">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-ball">⚔️</div>
+          <div>
+            <div class="brand-title">Батл 1 на 1</div>
+            <div class="brand-sub">10 вопросов · 20 секунд на ответ</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="closeBattle" aria-label="Назад">✕</button>
+      </header>
+
+      <div class="card" style="padding:18px;">
+        <div class="battle-menu">
+          <button class="btn btn-primary" id="quickBtn">⚡ Быстрый подбор</button>
+          <button class="btn btn-secondary" id="createBtn">🏠 Создать комнату</button>
+          <input class="code-input" id="joinCodeInput" maxlength="4" placeholder="КОД" inputmode="text" autocomplete="off">
+          <button class="btn btn-secondary" id="joinBtn">🚪 Войти по коду</button>
+        </div>
+      </div>
+
+      <div class="result-actions" style="margin-top:14px;">
+        <button class="btn btn-secondary" id="battleBackBtn">⬅ Вернуться к игре</button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН ОЖИДАНИЯ/ИГРЫ БАТЛА -->
+    <div id="battleGameView">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-ball">⚔️</div>
+          <div>
+            <div class="brand-title">Батл</div>
+            <div class="brand-sub" id="battleSub">Ожидание соперника…</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="leaveBattle" aria-label="Выйти">✕</button>
+      </header>
+
+      <!-- Ожидание -->
+      <div id="battleWaiting" class="card waiting-card">
+        <div class="spinner"></div>
+        <div class="brand-sub" style="margin-bottom:8px;">Код комнаты</div>
+        <div class="battle-code" id="battleCode">----</div>
+        <div class="battle-hint">Отправьте этот код другу или подождите — он может ввести код в меню батла.</div>
+        <button class="btn btn-secondary" id="copyCodeBtn">📋 Скопировать код</button>
+      </div>
+
+      <!-- Игра -->
+      <div id="battlePlaying" class="hidden">
+        <div class="battle-top">
+          <div class="battle-player me">
+            <span class="name" id="myBattleName">Вы</span>
+            <span class="pts" id="myBattleScore">0</span>
+          </div>
+          <span class="battle-vs">VS</span>
+          <div class="battle-player right">
+            <span class="name" id="oppBattleName">Соперник</span>
+            <span class="pts" id="oppBattleScore">0</span>
+          </div>
+        </div>
+
+        <div class="timer-row">
+          <span id="battleQCounter">Вопрос 1 из 10</span>
+          <span id="battleTimerLabel">20 с</span>
+        </div>
+        <div class="timer-track" id="timerTrack"><div id="timerBar"></div></div>
+
+        <div class="opp-status" id="oppStatus">⏳ Соперник думает…</div>
+
+        <section class="question-card card">
+          <div class="q-badge" id="battleQBadge">Вопрос 1</div>
+          <div class="question" id="battleQuestion"></div>
+        </section>
+        <div class="options" id="battleOptions"></div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН РЕЗУЛЬТАТА БАТЛА -->
+    <div id="battleResultView">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-ball">🏁</div>
+          <div>
+            <div class="brand-title">Результат</div>
+            <div class="brand-sub">Батл завершён</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="closeBattleResult" aria-label="Назад">✕</button>
+      </header>
+
+      <div class="result-card">
+        <div class="result-emoji" id="battleResultEmoji">🏆</div>
+        <div class="result-title" id="battleResultTitle">Победа!</div>
+        <div class="result-score" id="battleResultScore">0<small> / 0</small></div>
+        <div class="result-note" id="battleResultNote"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="battleAgainBtn">⚔️ В меню батла</button>
+          <button class="btn btn-secondary" id="battleToGameBtn">⚽ К одиночной игре</button>
+        </div>
       </div>
     </div>
   </div>
@@ -563,6 +387,7 @@
       if (tg.setBackgroundColor) tg.setBackgroundColor('#071a12');
     } catch (e) {}
 
+    // ===== ВОПРОСЫ ДЛЯ ОДИНОЧНОЙ ИГРЫ =====
     const POOL = [
       { q: "Какая страна выиграла чемпионат мира 2022 года?", a: "Аргентина", w: ["Франция", "Бразилия", "Хорватия"] },
       { q: "Кто лучший бомбардир в истории Лиги чемпионов?", a: "Криштиану Роналду", w: ["Лионель Месси", "Роберт Левандовски", "Карим Бензема"] },
@@ -594,78 +419,26 @@
       { q: "Кто выиграл ЧМ-2002?", a: "Бразилия", w: ["Германия", "Турция", "Южная Корея"] },
       { q: "Какое прозвище носит сборная Бразилии?", a: "Селесао", w: ["Танго", "Скуадра Адзурра", "Красная фурия"] },
       { q: "Какой клуб носит прозвище «Старая синьора»?", a: "Ювентус", w: ["Милан", "Интер", "Рома"] },
-      { q: "Сколько минут длится один тайм дополнительного времени (овертайма)?", a: "15 минут", w: ["10 минут", "20 минут", "30 минут"] },
+      { q: "Сколько минут длится один тайм дополнительного времени?", a: "15 минут", w: ["10 минут", "20 минут", "30 минут"] },
       { q: "Что означает аббревиатура VAR?", a: "Видеопомощник арбитра", w: ["Видеоархив решений", "Виртуальный арбитр", "Вспомогательный рефери"] },
-      { q: "На каком расстоянии от мяча должна стоять стенка при штрафном ударе?", a: "9,15 метра", w: ["5 метров", "7,5 метра", "11 метров"] },
+      { q: "На каком расстоянии от мяча должна стоять стенка при штрафном?", a: "9,15 метра", w: ["5 метров", "7,5 метра", "11 метров"] },
       { q: "С какого расстояния пробивается пенальти?", a: "11 метров", w: ["9 метров", "10 метров", "12 метров"] },
       { q: "Кто забил 91 гол за календарный год (рекорд 2012 года)?", a: "Лионель Месси", w: ["Криштиану Роналду", "Роберт Левандовски", "Луис Суарес"] },
-      { q: "Кто тренировал сборную Аргентины на победном ЧМ-2022?", a: "Лионель Скалони", w: ["Хорхе Сампаоли", "Диего Марадона", "Маурисио Почеттино"] },
-      { q: "Кто забил 5 голов в одном матче ЧМ-1994 против Камеруна?", a: "Олег Саленко", w: ["Ромарио", "Бебеето", "Юрген Клинсманн"] },
+      { q: "Кто тренировал сборную Аргентины на ЧМ-2022?", a: "Лионель Скалони", w: ["Хорхе Сампаоли", "Диего Марадона", "Маурисио Почеттино"] },
+      { q: "Кто забил 5 голов в матче ЧМ-1994 против Камеруна?", a: "Олег Саленко", w: ["Ромарио", "Бебеето", "Юрген Клинсманн"] },
       { q: "В какой стране прошёл ЧМ-2010?", a: "ЮАР", w: ["Германия", "Бразилия", "Мексика"] },
       { q: "Какой клуб выиграл Лигу чемпионов в 2021 году?", a: "Челси", w: ["Манчестер Сити", "Реал Мадрид", "ПСЖ"] },
       { q: "Какой клуб выиграл Лигу чемпионов в 2023 году?", a: "Манчестер Сити", w: ["Интер", "Реал Мадрид", "Бавария"] },
-      { q: "Сколько раз «Реал Мадрид» выигрывал Лигу чемпионов (к 2024 году)?", a: "15 раз", w: ["13 раз", "14 раз", "16 раз"] },
+      { q: "Сколько раз «Реал Мадрид» выигрывал Лигу чемпионов (к 2024)?", a: "15 раз", w: ["13 раз", "14 раз", "16 раз"] },
       { q: "Как называется три гола одного игрока в одном матче?", a: "Хет-трик", w: ["Дубль", "Покер", "Пенальти"] },
       { q: "Кто получил красную карточку в финале ЧМ-2006?", a: "Зинедин Зидан", w: ["Марко Матерацци", "Тьерри Анри", "Патрик Виейра"] },
       { q: "Какой вратарь получил «Золотую перчатку» на ЧМ-2022?", a: "Эмилиано Мартинес", w: ["Уго Льорис", "Ясин Буну", "Доминик Ливакович"] },
       { q: "Кто получил «Золотой мяч» на ЧМ-2022?", a: "Лионель Месси", w: ["Килиан Мбаппе", "Лука Модрич", "Хулиан Альварес"] },
       { q: "Кто получил «Золотой мяч» на ЧМ-2018?", a: "Лука Модрич", w: ["Антуан Гризманн", "Килиан Мбаппе", "Эден Азар"] },
       { q: "В какой стране родился Килиан Мбаппе?", a: "Франция", w: ["Бельгия", "Камерун", "Алжир"] },
-      { q: "Какой клуб носит прозвище «Пенсионеры» в русскоязычной среде?", a: "Челси", w: ["Арсенал", "Тоттенхэм", "Вест Хэм"] },
-      { q: "Сколько игроков может находиться в заявке команды на матч в большинстве турниров?", a: "11 в старте + запасные", w: ["Только 11", "9 в старте", "15 в старте"] },
+      { q: "Какой клуб носит прозвище «Пенсионеры»?", a: "Челси", w: ["Арсенал", "Тоттенхэм", "Вест Хэм"] },
       { q: "Как называется удар через себя в падении спиной к воротам?", a: "Удар «ножницами» (бисиклета)", w: ["Паненка", "Парашют", "Сухой лист"] },
-      { q: "Кто выиграл ЧМ-1978?", a: "Аргентина", w: ["Нидерланды", "Италия", "Бразилия"] },
-      { q: "Какая страна принимала ЧМ-2014?", a: "Бразилия", w: ["Россия", "ЮАР", "Германия"] },
-      { q: "Какой клуб выиграл Лигу чемпионов в 2020 году?", a: "Бавария", w: ["ПСЖ", "Лион", "РБ Лейпциг"] },
-      { q: "Какой клуб выиграл Лигу чемпионов в 2019 году?", a: "Ливерпуль", w: ["Тоттенхэм", "Аякс", "Барселона"] },
-      { q: "Какой клуб выиграл Лигу чемпионов в 2018 году?", a: "Реал Мадрид", w: ["Ливерпуль", "Рома", "Бавария"] },
-      { q: "Кто стал лучшим бомбардиром ЧМ-2022?", a: "Килиан Мбаппе", w: ["Лионель Месси", "Хулиан Альварес", "Оливье Жиру"] },
-      { q: "Кто стал лучшим бомбардиром ЧМ-2018?", a: "Гарри Кейн", w: ["Антуан Гризманн", "Ромелу Лукаку", "Криштиану Роналду"] },
-      { q: "Кто забил больше всех голов за один чемпионат мира (13 голов)?", a: "Жюст Фонтен", w: ["Пеле", "Герд Мюллер", "Мирослав Клозе"] },
-      { q: "Сколько раз сборная Бразилии выигрывала ЧМ?", a: "5 раз", w: ["4 раза", "6 раз", "3 раза"] },
-      { q: "Какая страна выиграла Евро-2020 (турнир прошёл в 2021)?", a: "Италия", w: ["Англия", "Испания", "Дания"] },
-      { q: "Какая страна выиграла Евро-2016?", a: "Португалия", w: ["Франция", "Германия", "Уэльс"] },
-      { q: "Какая страна выиграла Евро-2012?", a: "Испания", w: ["Италия", "Германия", "Португалия"] },
-      { q: "Какой клуб выиграл первый розыгрыш Лиги чемпионов УЕФА (1955/56)?", a: "Реал Мадрид", w: ["Бенфика", "Милан", "Барселона"] },
-      { q: "Кто автор самого быстрого гола в истории ЧМ (11 секунд, 2002)?", a: "Хакан Шукюр", w: ["Пеле", "Роналдо", "Лукас Подольски"] },
-      { q: "В какой стране родился Диего Марадона?", a: "Аргентина", w: ["Уругвай", "Бразилия", "Испания"] },
-      { q: "За какой клуб Диего Марадона играл в Италии?", a: "Наполи", w: ["Ювентус", "Милан", "Интер"] },
-      { q: "Кто является лучшим бомбардиром в истории сборной Германии?", a: "Мирослав Клозе", w: ["Герд Мюллер", "Юрген Клинсманн", "Томас Мюллер"] },
-      { q: "Кто является лучшим бомбардиром в истории сборной Польши?", a: "Роберт Левандовски", w: ["Гжегож Лято", "Збигнев Бонек", "Влодзимеж Любаньский"] },
-      { q: "Какой клуб сенсационно выиграл английскую Премьер-лигу в сезоне 2015/16?", a: "Лестер Сити", w: ["Тоттенхэм", "Арсенал", "Челси"] },
-      { q: "Кто был капитаном сборной Испании на победном ЧМ-2010?", a: "Икер Касильяс", w: ["Карлес Пуйоль", "Хави", "Андрес Иньеста"] },
-      { q: "Кто забил единственный гол в финале ЧМ-2010?", a: "Андрес Иньеста", w: ["Давид Вилья", "Хави", "Фернандо Торрес"] },
-      { q: "Какой клуб выиграл требл (чемпионат, Кубок и Лигу чемпионов) в 1999 году?", a: "Манчестер Юнайтед", w: ["Бавария", "Барселона", "Интер"] },
-      { q: "Какой клуб первым в Италии выиграл требл в 2010 году?", a: "Интер", w: ["Милан", "Ювентус", "Наполи"] },
-      { q: "Кто тренировал «Интер» в победном сезоне 2009/10?", a: "Жозе Моуринью", w: ["Карло Анчелотти", "Марчелло Липпи", "Роберто Манчини"] },
-      { q: "Кто тренировал «Барселону» в сезоне 2008/09 (требл)?", a: "Пеп Гвардиола", w: ["Луис Энрике", "Франк Райкард", "Тито Виланова"] },
-      { q: "В какой стране находится клуб «Аякс»?", a: "Нидерланды", w: ["Бельгия", "Германия", "Дания"] },
-      { q: "В какой стране находится клуб «Селтик»?", a: "Шотландия", w: ["Ирландия", "Англия", "Уэльс"] },
-      { q: "Какой стадион является домашним для дортмундской «Боруссии»?", a: "Вестфаленштадион (Сигнал Идуна Парк)", w: ["Альянц Арена", "Фельтинс-Арена", "Олимпиаштадион"] },
-      { q: "Какой клуб из Германии чаще всех выигрывал Бундеслигу?", a: "Бавария", w: ["Боруссия Дортмунд", "Гамбург", "Вердер"] },
-      { q: "Какая страна выиграла Кубок Америки 2021 года?", a: "Аргентина", w: ["Бразилия", "Уругвай", "Колумбия"] },
-      { q: "Какая сборная выиграла первый Кубок Америки в 1916 году?", a: "Уругвай", w: ["Аргентина", "Бразилия", "Чили"] },
-      { q: "В каком году сборная России (РФ) в последний раз выходила в плей-офф ЧМ?", a: "2018", w: ["2002", "2014", "1994"] },
-      { q: "Кто был главным тренером сборной России на ЧМ-2018?", a: "Станислав Черчесов", w: ["Фабио Капелло", "Леонид Слуцкий", "Дик Адвокат"] },
-      { q: "Кто забил 5 голов за 9 минут в матче Бундеслиги против «Вольфсбурга» в 2015 году?", a: "Роберт Левандовски", w: ["Марио Манджукич", "Пьер-Эмерик Обамеянг", "Томас Мюллер"] },
-      { q: "Какой футболист известен прозвищем «Зубастик»?", a: "Роналдо", w: ["Роналдиньо", "Ривалдо", "Роберто Карлос"] },
-      { q: "Кого называют «Королём футбола»?", a: "Пеле", w: ["Диего Марадона", "Лионель Месси", "Йохан Кройф"] },
-      { q: "Какой клуб носит прозвище «Бьянконери» (чёрно-белые)?", a: "Ювентус", w: ["Милан", "Интер", "Удинезе"] },
-      { q: "Какой клуб носит прозвище «Россонери» (красно-чёрные)?", a: "Милан", w: ["Ювентус", "Рома", "Дженоа"] },
-      { q: "Какой клуб носит прозвище «Нерадзурри» (чёрно-синие)?", a: "Интер", w: ["Милан", "Аталанта", "Наполи"] },
-      { q: "Какой клуб выигрывал Лигу чемпионов три раза подряд (2016–2018)?", a: "Реал Мадрид", w: ["Барселона", "Бавария", "Милан"] },
-      { q: "С какими двумя клубами Карло Анчелотти выигрывал Лигу чемпионов как тренер?", a: "Милан и Реал Мадрид", w: ["Ювентус и Бавария", "Челси и ПСЖ", "Рома и Наполи"] },
-      { q: "Сколько раз Криштиану Роналду выигрывал Лигу чемпионов?", a: "5 раз", w: ["4 раза", "3 раза", "6 раз"] },
-      { q: "Сколько раз Лионель Месси выигрывал Лигу чемпионов?", a: "4 раза", w: ["3 раза", "5 раз", "2 раза"] },
-      { q: "Какой клуб выиграл Лигу Европы (Кубок УЕФА) рекордные 6 раз?", a: "Севилья", w: ["Атлетико Мадрид", "Интер", "Ливерпуль"] },
-      { q: "Какая страна выиграла Олимпийские игры по футболу в Токио (2021)?", a: "Бразилия", w: ["Испания", "Мексика", "Япония"] },
-      { q: "Кто исполнил знаменитый удар «паненкой» в финале Евро-1976?", a: "Антонин Паненка", w: ["Мишель Платини", "Йохан Кройф", "Франц Беккенбауэр"] },
-      { q: "Кто отразил решающий пенальти в серии финала ЛЧ-2008?", a: "Эдвин ван дер Сар", w: ["Петр Чех", "Дида", "Пепе Рейна"] },
-      { q: "Какой тренер привёл сборную Германии к победе на ЧМ-2014?", a: "Йоахим Лёв", w: ["Юрген Клинсманн", "Отто Рехагель", "Руди Фёллер"] },
-      { q: "Какой тренер привёл сборную Франции к победе на ЧМ-2018?", a: "Дидье Дешам", w: ["Зинедин Зидан", "Лоран Блан", "Раймон Доменек"] },
-      { q: "Кто сделал хет-трик в финале ЧМ-1966?", a: "Джефф Херст", w: ["Бобби Чарльтон", "Пеле", "Эусебио"] },
-      { q: "Кто выигрывал «Золотую бутсу» Европы больше всех раз (6 раз)?", a: "Лионель Месси", w: ["Криштиану Роналду", "Роберт Левандовски", "Луис Суарес"] },
-      { q: "За какой клуб Франц Беккенбауэр провёл большую часть карьеры?", a: "Бавария", w: ["Боруссия Мёнхенгладбах", "Гамбург", "Шальке"] }
+      { q: "Кто выиграл ЧМ-1978?", a: "Аргентина", w: ["Нидерланды", "Италия", "Бразилия"] }
     ];
 
     const ROUND_SIZE = 10;
@@ -677,13 +450,7 @@
     let locked = false;
     let activePeriod = 'day';
 
-    const me = {
-      id: null,
-      name: '',
-      playedToday: false,
-      scoreToday: null,
-      scoreAll: 0
-    };
+    const me = { id: null, name: '', playedToday: false, scoreToday: null, scoreAll: 0 };
 
     const $ = id => document.getElementById(id);
     const $score = $('score');
@@ -702,6 +469,7 @@
     const $lbList = $('lbList');
     const $ratingNotice = $('ratingNotice');
 
+    // ===== ОДИНОЧНАЯ ИГРА =====
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -737,14 +505,10 @@
     function updateHUD() {
       const totalQ = questions.length || ROUND_SIZE;
       const pct = totalQ ? Math.min(100, (current / totalQ) * 100) : 0;
-
       $score.textContent = score;
       $progress.style.width = pct + '%';
       $progressPct.textContent = Math.round(pct) + '%';
-
-      if (current >= totalQ) $qCounter.textContent = 'Готово';
-      else $qCounter.textContent = `Вопрос ${current + 1} из ${totalQ}`;
-
+      $qCounter.textContent = current >= totalQ ? 'Готово' : `Вопрос ${current + 1} из ${totalQ}`;
       updateDailyStatus();
     }
 
@@ -757,7 +521,7 @@
         Object.assign(me, data.me || {});
         updateDailyStatus();
       } catch (e) {
-        $dailyStatus.textContent = 'Рейтинг временно недоступен — можно играть, но результат может не сохраниться.';
+        $dailyStatus.textContent = 'Рейтинг временно недоступен.';
         $dailyStatusShort.textContent = '—';
       }
     }
@@ -772,42 +536,33 @@
     function renderQuestion() {
       locked = false;
       const item = questions[current];
-
       $questionCard.style.display = '';
       $options.style.display = 'flex';
       $result.innerHTML = '';
       $result.style.display = 'none';
-
       $qBadge.textContent = `Вопрос ${current + 1}`;
       $question.textContent = item.q;
-
       $options.innerHTML = '';
       const letters = ['A', 'B', 'C', 'D'];
-
       item.o.forEach((text, idx) => {
         const btn = document.createElement('button');
         btn.className = 'option';
         btn.type = 'button';
-
         const letter = document.createElement('span');
         letter.className = 'option-letter';
-        letter.textContent = letters[idx] || String(idx + 1);
-
+        letter.textContent = letters[idx];
         const textSpan = document.createElement('span');
         textSpan.className = 'option-text';
         textSpan.textContent = text;
-
         const mark = document.createElement('span');
         mark.className = 'option-mark';
         mark.textContent = '';
-
         btn.appendChild(letter);
         btn.appendChild(textSpan);
         btn.appendChild(mark);
         btn.onclick = () => answer(idx, btn);
         $options.appendChild(btn);
       });
-
       animate($questionCard);
       animate($options);
       updateHUD();
@@ -816,13 +571,10 @@
     function answer(idx, btn) {
       if (locked) return;
       locked = true;
-
       const item = questions[current];
       const btns = $options.querySelectorAll('.option');
       btns.forEach(b => (b.disabled = true));
-
       const selectedMark = btn.querySelector('.option-mark');
-
       if (idx === item.c) {
         btn.classList.add('correct');
         if (selectedMark) selectedMark.textContent = '✓';
@@ -830,19 +582,16 @@
       } else {
         btn.classList.add('wrong');
         if (selectedMark) selectedMark.textContent = '✕';
-
         const correctBtn = btns[item.c];
         if (correctBtn) {
           correctBtn.classList.add('correct');
-          const correctMark = correctBtn.querySelector('.option-mark');
-          if (correctMark) correctMark.textContent = '✓';
+          const cm = correctBtn.querySelector('.option-mark');
+          if (cm) cm.textContent = '✓';
         }
       }
-
       $score.textContent = score;
       current++;
       updateHUD();
-
       setTimeout(() => {
         if (current >= questions.length) finish();
         else renderQuestion();
@@ -870,18 +619,15 @@
       $questionCard.style.display = 'none';
       $options.style.display = 'none';
       $result.style.display = 'block';
-
       const total = questions.length * POINTS;
       let emoji = '⚽', title = 'Неплохо!';
       if (score === total) { emoji = '🏆'; title = 'Идеально!'; }
       else if (score >= total * 0.7) { emoji = '🥇'; title = 'Отличный результат!'; }
       else if (score >= total * 0.4) { emoji = '👍'; title = 'Хорошо!'; }
       else { emoji = '😅'; title = 'Можно лучше!'; }
-
       let noticeText = '';
-
       if (me.playedToday) {
-        noticeText = `Сегодняшняя попытка уже была зачтена (${me.scoreToday ?? '—'} очк.). Эта игра — тренировочная, в рейтинг не попадёт.`;
+        noticeText = `Сегодняшняя попытка уже была зачтена (${me.scoreToday ?? '—'} очк.). Эта игра — тренировочная.`;
       } else {
         const res = await submitScore();
         if (res.counted) {
@@ -894,11 +640,10 @@
           me.scoreToday = res.existingScore;
           noticeText = `Сегодня уже была зачтена игра (${res.existingScore ?? '—'} очк.). Эта — тренировочная.`;
         } else {
-          noticeText = 'Не удалось отправить результат в рейтинг. Попробуйте позже.';
+          noticeText = 'Не удалось отправить результат в рейтинг.';
         }
         updateDailyStatus();
       }
-
       $result.innerHTML = `
         <div class="result-card">
           <div class="result-emoji">${emoji}</div>
@@ -909,11 +654,8 @@
             <button class="btn btn-primary" id="replay">🔄 Играть снова</button>
             <button class="btn btn-secondary" id="toRating">🏆 Открыть рейтинг</button>
           </div>
-        </div>
-      `;
-
+        </div>`;
       animate($result);
-
       $('replay').onclick = startRound;
       $('toRating').onclick = () => openRating(activePeriod);
     }
@@ -927,24 +669,21 @@
       renderQuestion();
     }
 
+    // ===== РЕЙТИНГ =====
     async function openRating(period) {
       activePeriod = period === 'all' ? 'all' : 'day';
-      $gameView.classList.add('hidden');
+      hideAllViews();
       $ratingView.classList.add('visible');
-
       $('tabDay').classList.toggle('active', activePeriod === 'day');
       $('tabAll').classList.toggle('active', activePeriod === 'all');
-
       $ratingNotice.textContent = 'Загрузка…';
       $lbList.innerHTML = '';
-
       try {
         const url = `/api/score?period=${activePeriod}&initData=${encodeURIComponent(tg.initData)}`;
         const res = await fetch(url);
         if (!res.ok) throw new Error('bad');
         const data = await res.json();
         Object.assign(me, data.me || {});
-
         if (activePeriod === 'day') {
           $ratingNotice.textContent = me.playedToday
             ? `Сегодня зачтено: ${me.scoreToday ?? '—'} очк. Следующая попытка — после 00:00 МСК.`
@@ -952,7 +691,6 @@
         } else {
           $ratingNotice.textContent = `Ваш общий результат: ${me.scoreAll || 0} очков`;
         }
-
         renderLeaderboard(data.leaderboard || []);
         updateDailyStatus();
       } catch (e) {
@@ -962,7 +700,6 @@
 
     function renderLeaderboard(list) {
       $lbList.innerHTML = '';
-
       if (!list.length) {
         const empty = document.createElement('div');
         empty.className = 'empty card';
@@ -970,52 +707,370 @@
         $lbList.appendChild(empty);
         return;
       }
-
       const medals = ['🥇', '🥈', '🥉'];
-
       list.forEach((row, index) => {
         const div = document.createElement('div');
         div.className = 'lb-row' + (String(row.id) === String(me.id) ? ' me' : '');
-
         const left = document.createElement('div');
         left.className = 'lb-left';
-
         const rank = document.createElement('span');
         rank.className = 'lb-rank';
         rank.textContent = index < 3 ? medals[index] : `#${index + 1}`;
-
         const avatar = document.createElement('span');
         avatar.className = 'lb-avatar';
         avatar.textContent = getInitial(row.name);
-
         const name = document.createElement('span');
         name.className = 'lb-name';
         name.textContent = row.name || 'Игрок';
-
         left.appendChild(rank);
         left.appendChild(avatar);
         left.appendChild(name);
-
         const scoreEl = document.createElement('div');
         scoreEl.className = 'lb-score';
         scoreEl.textContent = `${row.score}`;
-
         div.appendChild(left);
         div.appendChild(scoreEl);
         $lbList.appendChild(div);
       });
     }
 
-    function closeRating() {
+    // ===== БАТЛ =====
+    const $battleView = $('battleView');
+    const $battleGameView = $('battleGameView');
+    const $battleResultView = $('battleResultView');
+    const $battleWaiting = $('battleWaiting');
+    const $battlePlaying = $('battlePlaying');
+    const $battleCode = $('battleCode');
+    const $battleQuestion = $('battleQuestion');
+    const $battleOptions = $('battleOptions');
+    const $battleQBadge = $('battleQBadge');
+    const $battleQCounter = $('battleQCounter');
+    const $battleTimerLabel = $('battleTimerLabel');
+    const $timerBar = $('timerBar');
+    const $timerTrack = $('timerTrack');
+    const $oppStatus = $('oppStatus');
+    const $myBattleScore = $('myBattleScore');
+    const $oppBattleScore = $('oppBattleScore');
+    const $myBattleName = $('myBattleName');
+    const $oppBattleName = $('oppBattleName');
+    const $battleSub = $('battleSub');
+
+    let battleCode = null;
+    let battleState = null;
+    let battleTimer = null;
+    let battlePoll = null;
+    let battleSubmitting = false;
+    let battleAnsweredThisQ = false;
+    let battleLastQKey = '';
+
+    function stopBattleTimers() {
+      if (battleTimer) { clearInterval(battleTimer); battleTimer = null; }
+      if (battlePoll) { clearInterval(battlePoll); battlePoll = null; }
+    }
+
+    function hideAllViews() {
+      $gameView.classList.add('hidden');
       $ratingView.classList.remove('visible');
+      $battleView.classList.remove('visible');
+      $battleGameView.classList.remove('visible');
+      $battleResultView.classList.remove('visible');
+    }
+
+    function showGame() {
+      stopBattleTimers();
+      hideAllViews();
       $gameView.classList.remove('hidden');
     }
 
+    function showBattleMenu() {
+      stopBattleTimers();
+      hideAllViews();
+      $battleView.classList.add('visible');
+    }
+
+    function showBattleGame() {
+      hideAllViews();
+      $battleGameView.classList.add('visible');
+    }
+
+    function showBattleResult() {
+      stopBattleTimers();
+      hideAllViews();
+      $battleResultView.classList.add('visible');
+    }
+
+    async function battleApi(action, payload = {}) {
+      const body = { action, initData: tg.initData, ...payload };
+      const res = await fetch('/api/battle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'battle_error');
+      return data;
+    }
+
+    async function battlePollState() {
+      if (!battleCode) return;
+      try {
+        const res = await fetch(`/api/battle?action=state&code=${encodeURIComponent(battleCode)}&initData=${encodeURIComponent(tg.initData)}`);
+        const data = await res.json();
+        if (!res.ok) return;
+        applyBattleState(data);
+      } catch (e) {}
+    }
+
+    function applyBattleState(st) {
+      battleState = st;
+      if (!st) return;
+
+      if (st.status === 'waiting') {
+        $battleSub.textContent = 'Ожидание соперника…';
+        $battleWaiting.classList.remove('hidden');
+        $battlePlaying.classList.add('hidden');
+        return;
+      }
+
+      if (st.status === 'playing') {
+        $battleSub.textContent = 'Игра идёт';
+        $battleWaiting.classList.add('hidden');
+        $battlePlaying.classList.remove('hidden');
+
+        $myBattleScore.textContent = st.scores?.me ?? 0;
+        $oppBattleScore.textContent = st.scores?.opp ?? 0;
+        $oppBattleName.textContent = st.oppName || 'Соперник';
+
+        const qIndex = st.qIndex || 0;
+        const qTotal = st.qTotal || 10;
+        $battleQCounter.textContent = `Вопрос ${qIndex + 1} из ${qTotal}`;
+        $battleQBadge.textContent = `Вопрос ${qIndex + 1}`;
+
+        const qKey = `${battleCode}:${qIndex}`;
+        if (qKey !== battleLastQKey && st.question) {
+          battleLastQKey = qKey;
+          battleAnsweredThisQ = false;
+          renderBattleQuestion(st);
+        }
+
+        if (st.myAnswer) {
+          battleAnsweredThisQ = true;
+          lockBattleOptions(st.myAnswer, st.correctIndex);
+        }
+
+        if (st.opponentAnswered) {
+          $oppStatus.textContent = '✅ Соперник ответил';
+          $oppStatus.classList.add('answered');
+        } else {
+          $oppStatus.textContent = '⏳ Соперник думает…';
+          $oppStatus.classList.remove('answered');
+        }
+
+        startBattleCountdown(st.remainingMs || 0);
+        return;
+      }
+
+      if (st.status === 'finished') {
+        showBattleResult();
+        const f = st.finished || {};
+        const mine = f.me ?? 0;
+        const opp = f.opp ?? 0;
+        const total = (st.qTotal || 10) * 10;
+        let emoji = '🤝', title = 'Ничья';
+        if (f.winner === 'me') { emoji = '🏆'; title = 'Победа!'; }
+        else if (f.winner === 'opp') { emoji = '😔'; title = 'Поражение'; }
+        $('battleResultEmoji').textContent = emoji;
+        $('battleResultTitle').textContent = title;
+        $('battleResultScore').innerHTML = `${mine}<small> / ${opp}</small>`;
+        $('battleResultNote').textContent = `Ваш счёт: ${mine}. Счёт соперника: ${opp}. Всего вопросов: ${st.qTotal || 10}.`;
+      }
+    }
+
+    function renderBattleQuestion(st) {
+      const item = st.question;
+      $battleQuestion.textContent = item.q;
+      $battleOptions.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      item.o.forEach((text, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.type = 'button';
+        const letter = document.createElement('span');
+        letter.className = 'option-letter';
+        letter.textContent = letters[idx];
+        const textSpan = document.createElement('span');
+        textSpan.className = 'option-text';
+        textSpan.textContent = text;
+        const mark = document.createElement('span');
+        mark.className = 'option-mark';
+        mark.textContent = '';
+        btn.appendChild(letter);
+        btn.appendChild(textSpan);
+        btn.appendChild(mark);
+        btn.onclick = () => chooseBattleAnswer(idx, btn);
+        $battleOptions.appendChild(btn);
+      });
+      animate($battleQuestion.parentElement);
+      animate($battleOptions);
+    }
+
+    function lockBattleOptions(myAnswer, correctIndex) {
+      const btns = $battleOptions.querySelectorAll('.option');
+      btns.forEach((b, idx) => {
+        b.disabled = true;
+        const mark = b.querySelector('.option-mark');
+        if (correctIndex !== null && correctIndex !== undefined && idx === correctIndex) {
+          b.classList.add('correct');
+          if (mark) mark.textContent = '✓';
+        }
+        if (idx === myAnswer.choice) {
+          if (myAnswer.correct) {
+            b.classList.add('correct');
+            if (mark) mark.textContent = '✓';
+          } else {
+            b.classList.add('wrong');
+            if (mark) mark.textContent = '✕';
+          }
+        }
+      });
+    }
+
+    async function chooseBattleAnswer(idx, btn) {
+      if (battleAnsweredThisQ || battleSubmitting || !battleCode || !battleState) return;
+      battleSubmitting = true;
+      battleAnsweredThisQ = true;
+      const btns = $battleOptions.querySelectorAll('.option');
+      btns.forEach(b => (b.disabled = true));
+      btn.classList.add('correct');
+      const mark = btn.querySelector('.option-mark');
+      if (mark) mark.textContent = '…';
+
+      try {
+        await battleApi('answer', {
+          code: battleCode,
+          qIndex: battleState.qIndex,
+          choice: idx
+        });
+        await battlePollState();
+      } catch (e) {
+        btn.classList.remove('correct');
+        if (mark) mark.textContent = '';
+        battleAnsweredThisQ = false;
+        btns.forEach(b => (b.disabled = false));
+      } finally {
+        battleSubmitting = false;
+      }
+    }
+
+    function startBattleCountdown(remainingMs) {
+      if (battleTimer) clearInterval(battleTimer);
+      let endTs = Date.now() + remainingMs;
+      const total = 20000;
+
+      const tick = () => {
+        const left = Math.max(0, endTs - Date.now());
+        const sec = Math.ceil(left / 1000);
+        $battleTimerLabel.textContent = `${sec} с`;
+        const pct = Math.max(0, Math.min(100, (left / total) * 100));
+        $timerBar.style.width = pct + '%';
+        $timerTrack.classList.toggle('low', left <= 7000);
+        if (left <= 0) {
+          clearInterval(battleTimer);
+          battleTimer = null;
+        }
+      };
+      tick();
+      battleTimer = setInterval(tick, 250);
+    }
+
+    async function startBattlePolling() {
+      if (battlePoll) clearInterval(battlePoll);
+      await battlePollState();
+      battlePoll = setInterval(battlePollState, 1000);
+    }
+
+    async function quickMatch() {
+      try {
+        const data = await battleApi('quick');
+        battleCode = data.code;
+        $battleCode.textContent = data.code;
+        $battleSub.textContent = data.status === 'playing' ? 'Соперник найден' : 'Ожидание соперника…';
+        showBattleGame();
+        $battleWaiting.classList.remove('hidden');
+        $battlePlaying.classList.add('hidden');
+        await startBattlePolling();
+      } catch (e) {
+        tg.showAlert?.('Не удалось начать быстрый подбор. Попробуйте позже.');
+      }
+    }
+
+    async function createRoom() {
+      try {
+        const data = await battleApi('create');
+        battleCode = data.code;
+        $battleCode.textContent = data.code;
+        $battleSub.textContent = 'Ожидание соперника…';
+        showBattleGame();
+        $battleWaiting.classList.remove('hidden');
+        $battlePlaying.classList.add('hidden');
+        await startBattlePolling();
+      } catch (e) {
+        tg.showAlert?.('Не удалось создать комнату.');
+      }
+    }
+
+    async function joinRoom() {
+      const code = ($('joinCodeInput').value || '').trim().toUpperCase();
+      if (!/^[A-Z0-9]{4}$/.test(code)) {
+        tg.showAlert?.('Введите код из 4 символов.');
+        return;
+      }
+      try {
+        await battleApi('join', { code });
+        battleCode = code;
+        $battleCode.textContent = code;
+        $battleSub.textContent = 'Игра идёт';
+        showBattleGame();
+        await startBattlePolling();
+      } catch (e) {
+        tg.showAlert?.('Комната не найдена или уже занята.');
+      }
+    }
+
+    function leaveBattle() {
+      stopBattleTimers();
+      battleCode = null;
+      battleState = null;
+      battleLastQKey = '';
+      showGame();
+    }
+
+    // ===== КНОПКИ =====
     $('openRating').onclick = () => openRating(activePeriod);
-    $('closeRating').onclick = closeRating;
-    $('backBtn').onclick = closeRating;
+    $('closeRating').onclick = showGame;
+    $('backBtn').onclick = showGame;
     $('tabDay').onclick = () => openRating('day');
     $('tabAll').onclick = () => openRating('all');
+
+    $('openBattle').onclick = showBattleMenu;
+    $('closeBattle').onclick = showGame;
+    $('battleBackBtn').onclick = showGame;
+    $('quickBtn').onclick = quickMatch;
+    $('createBtn').onclick = createRoom;
+    $('joinBtn').onclick = joinRoom;
+    $('leaveBattle').onclick = leaveBattle;
+    $('closeBattleResult').onclick = showGame;
+    $('battleAgainBtn').onclick = () => { battleCode = null; showBattleMenu(); };
+    $('battleToGameBtn').onclick = showGame;
+
+    $('copyCodeBtn').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($battleCode.textContent);
+        tg.showAlert?.('Код скопирован');
+      } catch (e) {
+        tg.showAlert?.('Не удалось скопировать');
+      }
+    };
 
     async function init() {
       await loadStatus();
