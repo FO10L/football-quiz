@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>⚽ Футбольный квиз</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #000000);
+      --hint: var(--tg-theme-hint-color, #999999);
+      --card: var(--tg-theme-secondary-bg-color, #f1f1f1);
+      --btn: var(--tg-theme-button-color, #2481cc);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--hint);
+    }
+
+    .header .score {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: var(--card);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar > div {
+      height: 100%;
+      background: var(--btn);
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .question {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      min-height: 56px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+
+    .option:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .option:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .option.correct {
+      background: #4caf50;
+      color: #ffffff;
+    }
+
+    .option.wrong {
+      background: #f44336;
+      color: #ffffff;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .result .big {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .result .title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .result .sub {
+      font-size: 15px;
+      color: var(--hint);
+      margin-bottom: 20px;
+    }
+
+    .replay-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--btn);
+      color: var(--btn-text);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .replay-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span>⚽ Футбольный квиз</span>
+    <span class="score" id="score">0 очков</span>
+  </div>
+
+  <div class="progress-bar"><div id="progress"></div></div>
+
+  <div id="content">
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const questions = [
+      { q: "Какая страна выиграла чемпионат мира 2022 года?", o: ["Франция", "Аргентина", "Бразилия", "Хорватия"], c: 1 },
+      { q: "Кто лучший бомбардир в истории Лиги чемпионов?", o: ["Месси", "Роналду", "Левандовски", "Бензема"], c: 1 },
+      { q: "Сколько длится футбольный матч?", o: ["2×30 мин", "2×40 мин", "2×45 мин", "2×35 мин"], c: 2 },
+      { q: "Какая страна чаще всего выигрывала ЧМ?", o: ["Германия", "Италия", "Бразилия", "Аргентина"], c: 2 },
+      { q: "Где прошёл ЧМ-2018?", o: ["Бразилия", "Россия", "Катар", "Франция"], c: 1 },
+      { q: "Кто выиграл ЧМ-2014?", o: ["Аргентина", "Германия", "Испания", "Нидерланды"], c: 1 },
+      { q: "Сколько игроков одной команды на поле?", o: ["9", "10", "11", "12"], c: 2 },
+      { q: "Клуб, который чаще всех выигрывал Лигу чемпионов?", o: ["Милан", "Реал Мадрид", "Бавария", "Ливерпуль"], c: 1 },
+      { q: "Кто забил «руку Бога» на ЧМ-1986?", o: ["Пеле", "Марадона", "Зидан", "Роналдо"], c: 1 },
+      { q: "Какой клуб носит прозвище «Красные дьяволы»?", o: ["Ливерпуль", "Манчестер Юнайтед", "Арсенал", "Челси"], c: 1 }
+    ];
+
+    const POINTS = 10;
+    let current = 0;
+    let score = 0;
+    let best = 0;
+    let locked = false;
+
+    const $score = document.getElementById('score');
+    const $progress = document.getElementById('progress');
+    const $question = document.getElementById('question');
+    const $options = document.getElementById('options');
+    const $result = document.getElementById('result');
+
+    // CloudStorage (безопасно с fallback)
+    async function loadBest() {
+      try {
+        if (tg.CloudStorage && tg.CloudStorage.getItem) {
+          const v = await tg.CloudStorage.getItem('fb_quiz_best');
+          if (v) best = parseInt(v, 10) || 0;
+        }
+      } catch (e) {}
+    }
+
+    async function saveBest() {
+      if (score > best) {
+        best = score;
+        try {
+          if (tg.CloudStorage && tg.CloudStorage.setItem) {
+            await tg.CloudStorage.setItem('fb_quiz_best', String(best));
+          }
+        } catch (e) {}
+      }
+    }
+
+    function updateHUD() {
+      $score.textContent = `${score} очков · 🏆 ${best}`;
+      const pct = (current / questions.length) * 100;
+      $progress.style.width = pct + '%';
+    }
+
+    function renderQuestion() {
+      locked = false;
+      const item = questions[current];
+      $question.textContent = item.q;
+      $options.innerHTML = '';
+      $result.innerHTML = '';
+
+      item.o.forEach((text, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.textContent = text;
+        btn.onclick = () => answer(idx, btn);
+        $options.appendChild(btn);
+      });
+
+      updateHUD();
+    }
+
+    function answer(idx, btn) {
+      if (locked) return;
+      locked = true;
+
+      const item = questions[current];
+      const btns = $options.querySelectorAll('.option');
+      btns.forEach(b => (b.disabled = true));
+
+      if (idx === item.c) {
+        btn.classList.add('correct');
+        score += POINTS;
+      } else {
+        btn.classList.add('wrong');
+        btns[item.c].classList.add('correct');
+      }
+
+      updateHUD();
+      current++;
+
+      setTimeout(() => {
+        if (current >= questions.length) {
+          finish();
+        } else {
+          renderQuestion();
+        }
+      }, 900);
+    }
+
+    async function finish() {
+      await saveBest();
+      $question.textContent = '';
+      $options.innerHTML = '';
+      $progress.style.width = '100%';
+
+      const total = questions.length * POINTS;
+      let emoji = '⚽';
+      let title = 'Неплохо!';
+      if (score === total) { emoji = '🏆'; title = 'Идеально!'; }
+      else if (score >= total * 0.7) { emoji = '🥇'; title = 'Отличный результат!'; }
+      else if (score >= total * 0.4) { emoji = '👍'; title = 'Хорошо!'; }
+      else { emoji = '😅'; title = 'Можно лучше!'; }
+
+      $result.innerHTML = `
+        <div class="big">${emoji}</div>
+        <div class="title">${title}</div>
+        <div class="sub">Ваш счёт: ${score} из ${total}<br>Лучший результат: ${best}</div>
+        <button class="replay-btn" id="replay">🔄 Играть снова</button>
+      `;
+
+      document.getElementById('replay').onclick = () => {
+        current = 0;
+        score = 0;
+        updateHUD();
+        renderQuestion();
+      };
+    }
+
+    async function init() {
+      await loadBest();
+      renderQuestion();
+    }
+
+    init();
+  </script>
+</body>
+</html>
