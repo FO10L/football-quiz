@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/battle.js": { "maxDuration": 10 },
+    "api/score.js": { "maxDuration": 10 }
+  }
+}
